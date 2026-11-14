@@ -144,10 +144,10 @@ Visuals for this tier are code-drawn diagrams in the site style, not screenshots
 - **Links:** GitHub.
 
 ### Order and assets
-- **Phone/swipe order:** Causeline → AmbiSprout → TIGWS → Hatchlab → Spring AI Firewall → TaskHive → PayFlow.
+- **Phone/swipe order:** Pagelyt → Causeline → AmbiSprout → TIGWS → Hatchlab → Spring AI Firewall → TaskHive → PayFlow.
 - **Screenshots:** captured from the live sites at 1440×900 and 390×844, saved as WebP in `public/projects/<slug>/`.
   - Re-capture with `npm run capture [slug]` (`scripts/capture-projects.mjs`, which uses the installed Chrome).
-  - Causeline uses its own published product image (`causeline.dev/img/trace-slow.webp`).
+  - Causeline is captured like the others (desktop, full, phone). Its pinned features carousel is switched to the site's "See all six" view before stitching. Its published product image (`causeline.dev/img/trace-slow.webp`) is still saved as `trace.webp`.
 
 ## Case-study page (`/projects/:slug`)
 Problem → Architecture (diagram) → My role → Key decisions → Results (metrics) → Stack → Links. Written gradually; page renders whatever fields exist.

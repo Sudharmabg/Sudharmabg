@@ -6,9 +6,11 @@ export const bio = [
   { text: "I'm a full stack & AI engineer in Bengaluru with 6 years of building production systems. " },
   { text: 'I spent five years at Altisource on enterprise Java services and React UI. ' },
   { text: 'Now, at Hatchlab, I lead a team of 10 taking an AI EdTech platform from PoC to v1. ' },
-  { text: 'On the side, I build the tools I wish existed, like ' },
+  { text: 'On the side, I build the products I wish existed, like ' },
+  { text: 'Pagelyt', href: '#project-pagelyt' },
+  { text: ', a website intelligence platform, and ' },
   { text: 'Causeline', href: '#project-causeline' },
-  { text: '.' },
+  { text: ', an open-source debugging tool.' },
 ]
 
 export const expertise = [
@@ -30,6 +32,7 @@ export const expertise = [
     proof: [
       { metric: '~95%', label: 'RAG accuracy', href: '#experience' },
       { label: 'AI EdTech platform', href: '#experience' },
+      { label: 'Pagelyt', href: '#project-pagelyt' },
       { label: 'AmbiSprout', href: '#project-ambisprout' },
     ],
   },

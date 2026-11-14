@@ -9,6 +9,30 @@ export const tiers = [
 
 export const projects = [
   {
+    slug: 'pagelyt',
+    tier: 'products',
+    title: 'Pagelyt',
+    tagline: ['Illuminate', 'your website'],
+    summary:
+      'A website intelligence platform. Paste one URL and Pagelyt audits speed, SEO, AI-search readiness, security, accessibility and site health, rolls them into one score, and turns every finding into a plain-English fix ranked by impact. No install, no code to add.',
+    story: 'One URL in, one score out, and a ranked list of what to fix first.',
+    badges: ['Founder', 'Creator'],
+    highlights: [
+      'Lighthouse speed & Core Web Vitals, mobile and desktop',
+      'Technical SEO + GEO checks: robots.txt, sitemaps, schema, llms.txt',
+      'AI recommendations, uptime monitoring & scheduled rescans',
+    ],
+    stack: ['Next.js', 'React', 'Supabase', 'Cloudflare', 'Puppeteer'],
+    links: [{ label: 'Live site', href: 'https://pagelyt.dev' }],
+    media: {
+      desktop: '/projects/pagelyt/desktop.webp',
+      full: '/projects/pagelyt/full.webp',
+      phone: '/projects/pagelyt/phone.webp',
+      url: 'pagelyt.dev',
+      alt: 'Pagelyt homepage: "Free website audit for Google Search Console" over colourful ribbons, a URL field with a Get free audit button, and stat cards for 8 areas, 12 free tools, 1 URL and ₹0',
+    },
+  },
+  {
     slug: 'causeline',
     tier: 'products',
     title: 'Causeline',
@@ -35,30 +59,6 @@ export const projects = [
       phone: '/projects/causeline/phone.webp',
       url: 'causeline.dev',
       alt: 'Causeline homepage: "Trace a click through Spring Boot" beside the trace UI showing a failed checkout, with an Install in 5 minutes button',
-    },
-  },
-  {
-    slug: 'pagelyt',
-    tier: 'products',
-    title: 'Pagelyt',
-    tagline: ['Illuminate', 'your website'],
-    summary:
-      'A website intelligence platform. Paste one URL and Pagelyt audits speed, SEO, AI-search readiness, security, accessibility and site health, rolls them into one score, and turns every finding into a plain-English fix ranked by impact. No install, no code to add.',
-    story: 'One URL in, one score out, and a ranked list of what to fix first.',
-    badges: ['Founder', 'Creator'],
-    highlights: [
-      'Lighthouse speed & Core Web Vitals, mobile and desktop',
-      'Technical SEO + GEO checks: robots.txt, sitemaps, schema, llms.txt',
-      'AI recommendations, uptime monitoring & scheduled rescans',
-    ],
-    stack: ['Next.js', 'React', 'Supabase', 'Cloudflare', 'Puppeteer'],
-    links: [{ label: 'Live site', href: 'https://pagelyt.dev' }],
-    media: {
-      desktop: '/projects/pagelyt/desktop.webp',
-      full: '/projects/pagelyt/full.webp',
-      phone: '/projects/pagelyt/phone.webp',
-      url: 'pagelyt.dev',
-      alt: 'Pagelyt homepage: "Free website audit for Google Search Console" over colourful ribbons, a URL field with a Get free audit button, and stat cards for 8 areas, 12 free tools, 1 URL and ₹0',
     },
   },
   {
