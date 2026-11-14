@@ -14,8 +14,18 @@ const PHONE_UA =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1'
 
 const targets = [
-  // Causeline publishes its own product image of the trace UI; use it as-is.
-  { slug: 'causeline', asset: 'https://causeline.dev/img/trace-slow.webp', name: 'trace' },
+  // Causeline publishes its own product image of the trace UI; keep it as-is alongside the site shots.
+  // Its features section is a pinned scroll carousel, which can't be stitched; the site's own
+  // "See all six" view unpins it and shows every card in one row.
+  {
+    slug: 'causeline',
+    url: 'https://causeline.dev/',
+    wait: 4000,
+    asset: 'https://causeline.dev/img/trace-slow.webp',
+    name: 'trace',
+    beforeFull: () => document.querySelector('.features-all')?.click(),
+  },
+  { slug: 'pagelyt', url: 'https://pagelyt.dev/', wait: 5000 },
   { slug: 'ambisprout', url: 'https://ambisprout.com/', wait: 6000 },
   { slug: 'tigws', url: 'https://www.tigworldschools.com/', wait: 6000 },
   // Hero is a video: freeze it on the frame at 2s (a player holding a ball)
@@ -31,7 +41,7 @@ async function saveWebp(buffer, file, width) {
   console.log(`  ${path.relative(process.cwd(), file)}  ${(size / 1024).toFixed(0)} KB`)
 }
 
-async function shoot(browser, { url, wait, videoAt }, viewport, fullPage = false) {
+async function shoot(browser, { url, wait, videoAt, beforeFull }, viewport, fullPage = false) {
   const page = await browser.newPage()
   try {
     // Some embeds (Instagram) refuse to render for a "HeadlessChrome" user agent
@@ -41,6 +51,10 @@ async function shoot(browser, { url, wait, videoAt }, viewport, fullPage = false
     await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 })
     await new Promise((r) => setTimeout(r, wait))
     if (!fullPage && videoAt != null) await freeze(page, videoAt) // same hero frame as the desktop shot
+    if (fullPage && beforeFull) {
+      await page.evaluate(beforeFull)
+      await new Promise((r) => setTimeout(r, 1500))
+    }
     return fullPage ? await stitchedShot(page, viewport, videoAt) : await page.screenshot({ type: 'png' })
   } finally {
     await page.close().catch(() => {})
@@ -98,7 +112,11 @@ async function stitchedShot(page, viewport, videoAt) {
       await page.evaluate(() => {
         for (const el of document.querySelectorAll('body *')) {
           const { position } = getComputedStyle(el)
-          if (position === 'fixed' || position === 'sticky') el.style.visibility = 'hidden'
+          // Sticky content inside a section (a pinned heading or image while cards scroll past) is
+          // part of that section; only sticky header bars at the top of the screen would repeat
+          const r = el.getBoundingClientRect()
+          const stickyBar = position === 'sticky' && r.top < 8 && r.height < 160
+          if (position === 'fixed' || stickyBar) el.style.visibility = 'hidden'
         }
       })
     }
@@ -206,7 +224,7 @@ try {
       const res = await fetch(t.asset)
       if (!res.ok) throw new Error(`${t.asset} -> ${res.status}`)
       await saveWebp(Buffer.from(await res.arrayBuffer()), path.join(dir, `${t.name}.webp`), 1600)
-      continue
+      if (!t.url) continue
     }
 
     for (let attempt = 1; ; attempt++) {
