@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { profile } from '../../data/profile.js'
 import { CheckIcon, PlaneIcon } from '../ui/icons.jsx'
+import { PREFILL_EVENT, markContacted } from '../ui/AvailabilityCard.jsx'
 
 // Google Apps Script web app (apps-script/README.md): appends the message to a Google Sheet
 // and emails it to Sudharma. Set VITE_CONTACT_ENDPOINT locally (.env.local) and on Vercel.
@@ -28,6 +29,18 @@ export default function ContactForm() {
   const timer = useRef(0)
 
   useEffect(() => () => clearTimeout(timer.current), [])
+
+  // The availability card's "Start a conversation" fills an empty message box
+  useEffect(() => {
+    const onPrefill = (e) => {
+      const message = e.detail?.message
+      if (!message) return
+      setValues((v) => (v.message.trim() ? v : { ...v, message }))
+      setStatus((s) => (s === 'done' ? 'idle' : s))
+    }
+    window.addEventListener(PREFILL_EVENT, onPrefill)
+    return () => window.removeEventListener(PREFILL_EVENT, onPrefill)
+  }, [])
 
   const update = (e) => {
     setValues((v) => ({ ...v, [e.target.name]: e.target.value }))
@@ -57,6 +70,7 @@ export default function ContactForm() {
       if (!data.ok) throw new Error(data.error || 'server')
       setSender({ name: values.name.trim().split(/\s+/)[0], email: values.email.trim() })
       setStatus('sent')
+      markContacted()
       timer.current = setTimeout(() => {
         setValues(EMPTY)
         setStatus('done')
